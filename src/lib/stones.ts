@@ -1,5 +1,6 @@
 import raw from '../data/stones.json';
 import { COLOUR_SWATCH } from './colours.mjs';
+import { withBase } from './base.mjs';
 
 export { COLOUR_SWATCH };
 
@@ -43,7 +44,7 @@ export const stones: Stone[] = (raw as Stone[])
 export const slugOf = (stone: Stone | string): string =>
   (typeof stone === 'string' ? stone : stone.sku).toLowerCase();
 
-export const urlOf = (stone: Stone | string): string => `/stone/${slugOf(stone)}`;
+export const urlOf = (stone: Stone | string): string => withBase(`/stone/${slugOf(stone)}`);
 
 export const getStone = (sku: string): Stone | undefined =>
   stones.find((s) => s.sku.toLowerCase() === sku.toLowerCase());

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../../site.config.mjs';
+import { withBase } from '../lib/base.mjs';
 
 // Netlify Forms needs the data-netlify attributes and no action of its own;
 // any other provider just needs the endpoint. See site.config.mjs.
@@ -76,11 +77,11 @@ const useNetlify = !site.formAction;
           method="POST"
           data-netlify={useNetlify ? 'true' : undefined}
           netlify-honeypot={useNetlify ? 'company' : undefined}
-          action={useNetlify ? '/thanks' : site.formAction}
+          action={useNetlify ? withBase('/thanks') : site.formAction}
           class="rounded-sm border border-line bg-white p-6"
         >
           {useNetlify && <input type="hidden" name="form-name" value="enquiry" />}
-          <input type="hidden" name="_redirect" value="/thanks" />
+          <input type="hidden" name="_redirect" value={withBase('/thanks')} />
           <p class="hidden">
             <label>Leave this empty <input name="company" /></label>
           </p>

@@ -6,7 +6,14 @@
  */
 export const site = {
   /** Canonical origin, no trailing slash. Used for sitemap, canonical URLs, OG tags. */
-  url: 'https://ceylongemcatalog.example', // TODO: real domain
+  url: 'https://buddhikac96.github.io', // TODO: real domain, once one is bought
+
+  /**
+   * Sub-path the site is served from, no trailing slash.
+   * GitHub Pages project sites live under /<repo>; set this to '' the day the
+   * site moves to its own domain and every link corrects itself.
+   */
+  base: '/ceylonkingsapphire',
 
   name: 'Ceylon Gem Catalog', // TODO: the real brand name, matching Instagram
   tagline: 'Loose Ceylon gemstones, dug and cut where they were found.',

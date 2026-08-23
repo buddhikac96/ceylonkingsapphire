@@ -1,7 +1,9 @@
 ---
 import { site } from '../../site.config.mjs';
+import { withBase, stripBase } from '../lib/base.mjs';
 
-const path = Astro.url.pathname.replace(/\.html$/, '');
+// Astro.url.pathname carries the deploy sub-path; the link table below does not.
+const path = stripBase(Astro.url.pathname.replace(/\.html$/, ''));
 const links = [
   { href: '/collection', label: 'Collection' },
   { href: '/birthstones', label: 'Birthstones' },
@@ -14,7 +16,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
 <header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
   <div class="wrap flex items-center justify-between gap-4 py-4">
-    <a href="/" class="no-underline">
+    <a href={withBase('/')} class="no-underline">
       <span class="block font-display text-xl leading-none tracking-tight">{site.name}</span>
       <span class="mt-1 block text-[10px] uppercase tracking-widest text-muted">
         {site.address.city}, {site.address.country}
@@ -25,7 +27,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       {
         links.map((link) => (
           <a
-            href={link.href}
+            href={withBase(link.href)}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
               'text-sm no-underline transition',
@@ -56,7 +58,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
     <div class="wrap flex flex-col py-2">
       {
         links.map((link) => (
-          <a href={link.href} class="border-b border-line/60 py-3 text-sm no-underline last:border-0">
+          <a href={withBase(link.href)} class="border-b border-line/60 py-3 text-sm no-underline last:border-0">
             {link.label}
           </a>
         ))

@@ -10,6 +10,7 @@ import {
   type BirthstoneMonth,
 } from '../../data/birthstones';
 import { processed } from '../../lib/images.mjs';
+import { withBase } from '../../lib/base.mjs';
 
 export function getStaticPaths() {
   return months.map((month) => ({ params: { month: month.slug }, props: { month } }));
@@ -29,8 +30,8 @@ const next = months[month.index % 12];
 
 const collectionLink =
   month.primary.varieties.length > 0
-    ? `/collection?variety=${encodeURIComponent(month.primary.varieties.join(','))}`
-    : '/collection';
+    ? withBase(`/collection?variety=${encodeURIComponent(month.primary.varieties.join(','))}`)
+    : withBase('/collection');
 
 const faqLd = {
   '@context': 'https://schema.org',
@@ -64,9 +65,9 @@ const faqLd = {
 >
   <div class="wrap py-12 sm:py-16">
     <nav aria-label="Breadcrumb" class="text-xs text-muted">
-      <a href="/" class="no-underline hover:text-ink">Home</a>
+      <a href={withBase('/')} class="no-underline hover:text-ink">Home</a>
       <span class="px-1.5">/</span>
-      <a href="/birthstones" class="no-underline hover:text-ink">Birthstones</a>
+      <a href={withBase('/birthstones')} class="no-underline hover:text-ink">Birthstones</a>
       <span class="px-1.5">/</span>
       <span class="text-ink">{month.name}</span>
     </nav>
@@ -154,9 +155,9 @@ const faqLd = {
     </section>
 
     <nav class="mt-16 flex items-center justify-between rule pt-8 text-sm">
-      <a href={`/birthstones/${prev.slug}`} class="text-muted no-underline hover:text-ink">← {prev.name}</a>
-      <a href="/birthstones" class="text-muted no-underline hover:text-ink">All months</a>
-      <a href={`/birthstones/${next.slug}`} class="text-muted no-underline hover:text-ink">{next.name} →</a>
+      <a href={withBase(`/birthstones/${prev.slug}`)} class="text-muted no-underline hover:text-ink">← {prev.name}</a>
+      <a href={withBase('/birthstones')} class="text-muted no-underline hover:text-ink">All months</a>
+      <a href={withBase(`/birthstones/${next.slug}`)} class="text-muted no-underline hover:text-ink">{next.name} →</a>
     </nav>
   </div>
 </Base>

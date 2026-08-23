@@ -1,1 +1,510 @@
-{}
+{
+  "/img/al-1101-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/al-1101-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/al-1101-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/al-1104-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/al-1104-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/al-1104-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/am-1701-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/am-1701-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/am-1701-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/aq-1601-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/aq-1601-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/aq-1601-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ce-1201-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ce-1201-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ce-1201-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ce-1205-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ce-1205-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ce-1205-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0142-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0142-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0142-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0148-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0148-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0148-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0151-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0151-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0151-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0156-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0156-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0156-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0161-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0161-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0161-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0164-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0164-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0164-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0170-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0170-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/cs-0170-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0901-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0901-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0901-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0905-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0905-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0905-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0909-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0909-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/gt-0909-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1001-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1001-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1001-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1005-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1005-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1005-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1009-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1009-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ms-1009-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/owner": {
+    "width": 1200,
+    "height": 1500
+  },
+  "/img/pd-0401-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/pd-0401-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/pd-0401-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/pd-0404-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/pd-0404-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/pd-0404-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0301-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0301-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0301-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0305-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0305-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0305-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0309-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0309-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ps-0309-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0701-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0701-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0701-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0705-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0705-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0705-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0709-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0709-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/rb-0709-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0801-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0801-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0801-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0805-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0805-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0805-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0809-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0809-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0809-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0812-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0812-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/sp-0812-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ss-0601-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ss-0601-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ss-0601-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ss-0605-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ss-0605-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ss-0605-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/tm-1401-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/tm-1401-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/tm-1401-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/tp-1501-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/tp-1501-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/tp-1501-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ws-0501-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ws-0501-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ws-0501-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ws-0504-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ws-0504-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ws-0504-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0203-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0203-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0203-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0207-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0207-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0207-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0211-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0211-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/ys-0211-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/zr-1301-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/zr-1301-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/zr-1301-3": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/zr-1304-1": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/zr-1304-2": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/img/zr-1304-3": {
+    "width": 1600,
+    "height": 1600
+  }
+}

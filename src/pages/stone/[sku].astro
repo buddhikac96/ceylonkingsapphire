@@ -16,6 +16,7 @@ import {
 } from '../../lib/stones';
 import { monthsForStone } from '../../data/birthstones';
 import { processed } from '../../lib/images.mjs';
+import { withBase } from '../../lib/base.mjs';
 
 export function getStaticPaths() {
   return stones.map((stone) => ({ params: { sku: stone.sku.toLowerCase() }, props: { stone } }));
@@ -64,7 +65,7 @@ const productLd = {
   name: stone.title,
   sku: stone.sku,
   description: stone.description,
-  image: stone.images.map((img) => new URL(processed(img, 1600), site.url).href),
+  image: stone.images.map((img) => new URL(withBase(processed(img, 1600)), site.url).href),
   url: pageUrl,
   material: stone.variety,
   color: stone.colour,
@@ -91,8 +92,8 @@ const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-    { '@type': 'ListItem', position: 2, name: 'Collection', item: new URL('/collection', site.url).href },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL(withBase('/'), site.url).href },
+    { '@type': 'ListItem', position: 2, name: 'Collection', item: new URL(withBase('/collection'), site.url).href },
     { '@type': 'ListItem', position: 3, name: stone.title, item: pageUrl },
   ],
 };
@@ -114,9 +115,9 @@ const mailto = 'mailto:' + site.email + '?subject=' + mailSubject + '&body=' + m
 >
   <div class="wrap py-6 sm:py-10">
     <nav aria-label="Breadcrumb" class="text-xs text-muted">
-      <a href="/" class="no-underline hover:text-ink">Home</a>
+      <a href={withBase('/')} class="no-underline hover:text-ink">Home</a>
       <span class="px-1.5">/</span>
-      <a href="/collection" class="no-underline hover:text-ink">Collection</a>
+      <a href={withBase('/collection')} class="no-underline hover:text-ink">Collection</a>
       <span class="px-1.5">/</span>
       <span class="text-ink">{stone.sku}</span>
     </nav>
@@ -266,13 +267,13 @@ const mailto = 'mailto:' + site.email + '?subject=' + mailSubject + '&body=' + m
         </p>
 
         <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs">
-          <a href="/how-to-buy" class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
+          <a href={withBase('/how-to-buy')} class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
             How buying works →
           </a>
-          <a href="/how-to-buy#returns" class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
+          <a href={withBase('/how-to-buy#returns')} class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
             {site.policy.returnDays}-day returns →
           </a>
-          <a href="/about" class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
+          <a href={withBase('/about')} class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
             Who I am →
           </a>
         </div>
@@ -284,7 +285,7 @@ const mailto = 'mailto:' + site.email + '?subject=' + mailSubject + '&body=' + m
               {months.map((m, i) => (
                 <>
                   {i > 0 && ', '}
-                  <a href={`/birthstones/${m.slug}`} class="text-ink underline decoration-gold">
+                  <a href={withBase(`/birthstones/${m.slug}`)} class="text-ink underline decoration-gold">
                     {m.name}
                   </a>
                 </>

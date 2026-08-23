@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import GemImage from '../../components/GemImage.astro';
 import { months, primaryStonesFor, alternativeStonesFor } from '../../data/birthstones';
+import { withBase } from '../../lib/base.mjs';
 
 const cards = months.map((month) => {
   const primary = primaryStonesFor(month);
@@ -36,7 +37,7 @@ const cards = months.map((month) => {
     <div class="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
       {
         cards.map(({ month, count, hasPrimary, cover }) => (
-          <a href={`/birthstones/${month.slug}`} class="group block no-underline">
+          <a href={withBase(`/birthstones/${month.slug}`)} class="group block no-underline">
             <div class="aspect-[4/5] overflow-hidden rounded-sm bg-sand">
               {cover && (
                 <GemImage

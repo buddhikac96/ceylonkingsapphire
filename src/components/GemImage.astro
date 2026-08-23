@@ -9,6 +9,7 @@
  */
 import manifest from '../data/image-manifest.json';
 import { WIDTHS, baseOf } from '../lib/images.mjs';
+import { withBase } from '../lib/base.mjs';
 
 interface Props {
   src: string;
@@ -38,13 +39,13 @@ const widths = WIDTHS.filter((w) => !entry || w <= entry.width);
 const usable = widths.length ? widths : [WIDTHS[0]];
 const fallbackWidth = usable[Math.min(1, usable.length - 1)];
 
-const srcset = (ext: string) => usable.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+const srcset = (ext: string) => usable.map((w) => `${withBase(`${base}-${w}.${ext}`)} ${w}w`).join(', ');
 ---
 
 <picture class={className}>
   <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
   <img
-    src={`${base}-${fallbackWidth}.jpg`}
+    src={withBase(`${base}-${fallbackWidth}.jpg`)}
     srcset={srcset('jpg')}
     sizes={sizes}
     width={fallbackWidth}

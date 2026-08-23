@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { stones, slugOf } from '../lib/stones';
+import { withBase } from '../lib/base.mjs';
 
 // Stone pages are lowercase, but a buyer pasting a SKU from an Instagram DM will
 // type CS-0142. Rather than lose them, recover the URL on the client.
 const slugs = stones.map((stone) => slugOf(stone));
+// The client script runs against real pathnames, which carry the deploy sub-path.
+const base = withBase('/').replace(/\/$/, '');
 ---
 
 <Base title="Page not found" description="That page does not exist." noindex>
@@ -16,21 +19,22 @@ const slugs = stones.map((stone) => slugOf(stone));
       have a SKU, search for it — and if you got here from a link of mine, tell me and I will fix it.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/collection" class="btn-primary">Search the collection</a>
-      <a href="/" class="btn-ghost">Home</a>
+      <a href={withBase('/collection')} class="btn-primary">Search the collection</a>
+      <a href={withBase('/')} class="btn-ghost">Home</a>
     </div>
   </div>
 </Base>
 
-<script is:inline define:vars={{ slugs }}>
-  const match = location.pathname.replace(/\.html$/, '').match(/^\/stone\/(.+)$/);
+<script is:inline define:vars={{ slugs, base }}>
+  const path = location.pathname.replace(/\.html$/, '').slice(base.length);
+  const match = path.match(/^\/stone\/(.+)$/);
   if (match) {
     const wanted = decodeURIComponent(match[1]).toLowerCase();
     if (slugs.includes(wanted)) {
-      location.replace(`/stone/${wanted}`);
+      location.replace(`${base}/stone/${wanted}`);
     } else {
       // Not a stone we know — send the SKU into the collection search.
-      location.replace(`/collection?q=${encodeURIComponent(wanted)}`);
+      location.replace(`${base}/collection?q=${encodeURIComponent(wanted)}`);
     }
   }
 </script>

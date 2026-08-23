@@ -4,19 +4,20 @@ import GemImage from '../components/GemImage.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../../site.config.mjs';
 import { processed } from '../lib/images.mjs';
+import { withBase } from '../lib/base.mjs';
 
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.owner.name,
   jobTitle: site.owner.role,
-  image: new URL(processed(site.owner.portrait), site.url).href,
+  image: new URL(withBase(processed(site.owner.portrait)), site.url).href,
   address: {
     '@type': 'PostalAddress',
     addressLocality: site.address.city,
     addressCountry: site.address.country,
   },
-  worksFor: { '@type': 'Organization', name: site.name, url: site.url },
+  worksFor: { '@type': 'Organization', name: site.name, url: new URL(withBase('/'), site.url).href },
 };
 ---
 
@@ -100,7 +101,7 @@ const personLd = {
             listing. Every stone states its treatment before you have to ask, and the ones I am not sure about say so.
             Any stone can be sent to an independent lab — GIA, GRS, or the NGJA here in Sri Lanka — at your choice and
             at cost, before it ships. And there is a {site.policy.returnDays}-day return on everything, stated in
-            writing on the <a href="/how-to-buy">how to buy</a> page.
+            writing on the <a href={withBase('/how-to-buy')}>how to buy</a> page.
           </p>
           <p>
             The best thing you can do is start a conversation and ask hard questions. I answer my own phone.
@@ -112,7 +113,7 @@ const personLd = {
             message="Hello — I read your about page and I have some questions."
             label="Ask me something"
           />
-          <a href="/collection" class="btn-ghost">See the stones</a>
+          <a href={withBase('/collection')} class="btn-ghost">See the stones</a>
         </div>
       </div>
 

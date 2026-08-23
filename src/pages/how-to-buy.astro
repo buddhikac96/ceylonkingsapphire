@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../../site.config.mjs';
+import { withBase } from '../lib/base.mjs';
 
 const steps = [
   {
@@ -176,7 +177,7 @@ const faqLd = {
           message="Hello — I read your how-to-buy page and I have a question."
           label="Ask before you buy"
         />
-        <a href="/contact" class="btn-ghost">Other ways to reach me</a>
+        <a href={withBase('/contact')} class="btn-ghost">Other ways to reach me</a>
       </div>
     </section>
   </div>

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { site } from '../../site.config.mjs';
+import { withBase } from '../lib/base.mjs';
 import { stones, slugOf } from '../lib/stones';
 import { months } from '../data/birthstones';
 
@@ -46,7 +47,7 @@ export const GET: APIRoute = () => {
     ...entries.map((entry) =>
       [
         '  <url>',
-        `    <loc>${new URL(entry.path, site.url).href}</loc>`,
+        `    <loc>${new URL(withBase(entry.path), site.url).href}</loc>`,
         `    <lastmod>${entry.lastmod}</lastmod>`,
         `    <changefreq>${entry.changefreq}</changefreq>`,
         `    <priority>${entry.priority}</priority>`,

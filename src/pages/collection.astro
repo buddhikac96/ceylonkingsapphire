@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import StoneCard from '../components/StoneCard.astro';
 import { stones, facets, swatchStyle } from '../lib/stones';
 import { site } from '../../site.config.mjs';
+import { withBase } from '../lib/base.mjs';
 
 const available = stones.filter((s) => s.status === 'available').length;
 
@@ -14,7 +15,7 @@ const itemList = {
   itemListElement: stones.slice(0, 40).map((stone, i) => ({
     '@type': 'ListItem',
     position: i + 1,
-    url: new URL(`/stone/${stone.sku.toLowerCase()}`, site.url).href,
+    url: new URL(withBase(`/stone/${stone.sku.toLowerCase()}`), site.url).href,
     name: stone.title,
   })),
 };

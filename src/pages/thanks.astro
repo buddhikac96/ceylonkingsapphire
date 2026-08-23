@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../../site.config.mjs';
+import { withBase } from '../lib/base.mjs';
 ---
 
 <Base title="Message sent" description="Your message has been sent." noindex>
@@ -14,7 +15,7 @@ import { site } from '../../site.config.mjs';
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <WhatsAppButton message="Hello — I just sent you a message through your website." label="Message me instead" />
-      <a href="/collection" class="btn-ghost">Back to the collection</a>
+      <a href={withBase('/collection')} class="btn-ghost">Back to the collection</a>
     </div>
   </div>
 </Base>
