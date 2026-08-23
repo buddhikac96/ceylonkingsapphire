@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+  }
+
+  /* The photography carries the visual load; type stays quiet. */
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-paper;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-widest text-muted;
+  }
+
+  .rule {
+    @apply border-t border-line;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium no-underline transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-black;
+  }
+
+  .btn-whatsapp {
+    @apply btn bg-whatsapp text-[#04301A] hover:brightness-95;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-ink;
+  }
+
+  .prose-editorial {
+    @apply max-w-prose text-[17px] leading-relaxed text-ink/85;
+  }
+
+  .prose-editorial p + p {
+    @apply mt-5;
+  }
+
+  .prose-editorial h2 {
+    @apply mb-3 mt-12 font-display text-2xl text-ink;
+  }
+
+  .prose-editorial h3 {
+    @apply mb-2 mt-8 font-display text-xl text-ink;
+  }
+
+  .prose-editorial ul {
+    @apply mt-4 list-disc space-y-2 pl-5;
+  }
+
+  .prose-editorial a {
+    @apply text-ink underline decoration-gold decoration-1;
+  }
+}

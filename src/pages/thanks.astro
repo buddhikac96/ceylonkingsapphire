@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../../site.config.mjs';
+---
+
+<Base title="Message sent" description="Your message has been sent." noindex>
+  <div class="wrap py-28 text-center">
+    <p class="eyebrow">Sent</p>
+    <h1 class="mt-4 font-display text-4xl">Thank you — it reached me.</h1>
+    <p class="mx-auto mt-5 max-w-md text-[16px] leading-relaxed text-muted">
+      I answer every message myself, usually within a day. If it is urgent, WhatsApp is faster — it goes straight to my
+      phone in {site.address.city}.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <WhatsAppButton message="Hello — I just sent you a message through your website." label="Message me instead" />
+      <a href="/collection" class="btn-ghost">Back to the collection</a>
+    </div>
+  </div>
+</Base>

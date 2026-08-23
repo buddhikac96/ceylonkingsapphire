@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import StoneCard from '../components/StoneCard.astro';
+import { stones, facets, swatchStyle } from '../lib/stones';
+import { site } from '../../site.config.mjs';
+
+const available = stones.filter((s) => s.status === 'available').length;
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'The collection',
+  numberOfItems: stones.length,
+  itemListElement: stones.slice(0, 40).map((stone, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/stone/${stone.sku.toLowerCase()}`, site.url).href,
+    name: stone.title,
+  })),
+};
+---
+
+<Base
+  title="The collection"
+  description={`Every loose Ceylon stone currently in the collection — ${available} available now. Filter by variety, colour, shape, carat and treatment.`}
+  jsonLd={[itemList]}
+>
+  <div class="wrap py-10 sm:py-14">
+    <header class="max-w-prose">
+      <p class="eyebrow">The collection</p>
+      <h1 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Every stone I currently hold</h1>
+      <p class="mt-4 text-[17px] leading-relaxed text-muted">
+        Roughly forty stones, photographed by me in daylight. Sold stones stay on the site — switch them back on below if
+        you want to see what has left. Arrived from a message with a SKU? Paste it into the search box.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[240px_1fr]">
+      <!-- ------------------------------------------------------------ filters -->
+      <div>
+        <div class="flex items-center justify-between gap-3 lg:hidden">
+          <button
+            type="button"
+            id="filter-toggle"
+            class="btn-ghost"
+            aria-expanded="false"
+            aria-controls="filter-panel"
+          >
+            Filters
+            <span
+              id="active-count"
+              class="hidden ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] text-paper"
+            ></span>
+          </button>
+          <p class="text-sm text-muted"><span data-result-count>{stones.length} stones</span></p>
+        </div>
+
+        <form id="filter-form" class="mt-4 lg:sticky lg:top-24 lg:mt-0" aria-label="Filter the collection">
+          <div
+            id="filter-panel"
+            class="hidden space-y-8 rounded-sm border border-line bg-white p-5 lg:block lg:border-0 lg:bg-transparent lg:p-0"
+          >
+            <div>
+              <label for="q" class="eyebrow">Search</label>
+              <input
+                id="q"
+                name="q"
+                type="search"
+                autocomplete="off"
+                placeholder="SKU, name or variety"
+                class="mt-2 w-full rounded-full border border-line bg-white px-4 py-2.5 text-sm placeholder:text-muted/70"
+              />
+            </div>
+
+            <fieldset>
+              <legend class="eyebrow">Variety</legend>
+              <div class="mt-3 space-y-2">
+                {
+                  facets.varieties.map((variety) => (
+                    <label class="flex cursor-pointer items-center gap-2.5 text-sm">
+                      <input type="checkbox" name="variety" value={variety} class="h-4 w-4 rounded-sm border-line text-ink focus:ring-gold" />
+                      <span>{variety}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="eyebrow">Colour</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {
+                  facets.colours.map((colour) => (
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="colour" value={colour} class="peer sr-only" />
+                      <span
+                        class="flex items-center gap-2 rounded-full border border-line bg-white py-1 pl-1 pr-3 text-xs transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-gold"
+                      >
+                        <span
+                          class="h-4 w-4 rounded-full ring-1 ring-inset ring-black/10"
+                          style={swatchStyle(colour)}
+                          aria-hidden="true"
+                        />
+                        {colour}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="eyebrow">Shape</legend>
+              <div class="mt-3 flex flex-wrap gap-2">
+                {
+                  facets.shapes.map((shape) => (
+                    <label class="cursor-pointer">
+                      <input type="checkbox" name="shape" value={shape} class="peer sr-only" />
+                      <span class="inline-block rounded-full border border-line bg-white px-3 py-1 text-xs transition peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                        {shape}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="eyebrow">Carat</legend>
+              <p id="carat-readout" class="mt-2 text-sm text-ink">
+                {facets.caratMin.toFixed(2)} – {facets.caratMax.toFixed(2)} ct
+              </p>
+              <div class="dual-range relative mt-3 h-6">
+                <span class="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-line" aria-hidden="true"></span>
+                <input
+                  id="carat-min"
+                  type="range"
+                  min={facets.caratMin}
+                  max={facets.caratMax}
+                  step="0.1"
+                  value={facets.caratMin}
+                  aria-label="Minimum carat"
+                />
+                <input
+                  id="carat-max"
+                  type="range"
+                  min={facets.caratMin}
+                  max={facets.caratMax}
+                  step="0.1"
+                  value={facets.caratMax}
+                  aria-label="Maximum carat"
+                />
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="eyebrow">Treatment</legend>
+              <p class="mt-1 text-xs leading-relaxed text-muted">
+                Unheated stones are worth more, sometimes several times more. This is the filter that matters.
+              </p>
+              <div class="mt-3 space-y-2">
+                {
+                  facets.treatments.map((treatment) => (
+                    <label class="flex cursor-pointer items-center gap-2.5 text-sm">
+                      <input type="checkbox" name="treatment" value={treatment} class="h-4 w-4 rounded-sm border-line text-ink focus:ring-gold" />
+                      <span>{treatment}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div class="rule pt-5">
+              <label class="flex cursor-pointer items-center gap-2.5 text-sm">
+                <input id="hide-sold" type="checkbox" checked class="h-4 w-4 rounded-sm border-line text-ink focus:ring-gold" />
+                <span>Hide sold stones</span>
+              </label>
+              <button type="button" id="clear-all" class="invisible mt-4 text-xs uppercase tracking-widest text-muted underline">
+                Clear all filters
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- --------------------------------------------------------------- grid -->
+      <div>
+        <div class="hidden items-center justify-between gap-4 pb-5 lg:flex">
+          <p class="text-sm text-muted">
+            <span data-result-count aria-live="polite">{stones.length} stones</span>
+          </p>
+          <div class="flex items-center gap-3">
+            <label for="sort" class="text-xs uppercase tracking-widest text-muted">Sort</label>
+            <select
+              id="sort"
+              class="rounded-full border border-line bg-white px-3 py-1.5 text-sm"
+            >
+              <option value="newest">Newest first</option>
+              <option value="carat-desc">Carat, high to low</option>
+              <option value="carat-asc">Carat, low to high</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grid" class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {stones.map((stone, i) => <StoneCard stone={stone} eager={i < 4} />)}
+        </div>
+
+        <div id="empty-state" class="hidden py-20 text-center">
+          <p class="font-display text-2xl">Nothing matches that combination.</p>
+          <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+            The collection is small and deliberately so. Loosen a filter — or message me on WhatsApp and tell me what you
+            are looking for. Stones come through weekly that never reach the site.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style is:global>
+  .dual-range input[type='range'] {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .dual-range input[type='range']::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: #1a1614;
+    border: 2px solid #fcfbf9;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    cursor: pointer;
+  }
+
+  .dual-range input[type='range']::-moz-range-thumb {
+    pointer-events: auto;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: #1a1614;
+    border: 2px solid #fcfbf9;
+    cursor: pointer;
+  }
+
+  .dual-range input[type='range']:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid #a8823f;
+    outline-offset: 2px;
+  }
+</style>
+
+<script>
+  import '../scripts/collection-filters';
+</script>

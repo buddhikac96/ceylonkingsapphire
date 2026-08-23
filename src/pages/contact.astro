@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../../site.config.mjs';
+
+// Netlify Forms needs the data-netlify attributes and no action of its own;
+// any other provider just needs the endpoint. See site.config.mjs.
+const useNetlify = !site.formAction;
+---
+
+<Base
+  title="Contact"
+  description={`Message ${site.owner.name} directly on WhatsApp, or send an email. Based in ${site.address.city}, Sri Lanka — replies usually within a day.`}
+>
+  <div class="wrap py-12 sm:py-16">
+    <div class="grid gap-12 lg:grid-cols-[1fr_420px] lg:gap-20">
+      <div class="max-w-prose">
+        <p class="eyebrow">Contact</p>
+        <h1 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Talk to me directly</h1>
+        <p class="mt-6 text-[17px] leading-relaxed text-muted">
+          WhatsApp is the fastest way to reach me and the way almost every stone here has been sold. Messages come to my
+          own phone. I am in Sri Lanka Standard Time (UTC+5:30), which means if you are in the US I will usually answer
+          while you sleep and you will have a reply waiting.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <WhatsAppButton
+            message="Hello — I found your site and I'd like to ask about a stone."
+            label={`WhatsApp ${site.whatsappDisplay}`}
+          />
+          <a href={`mailto:${site.email}`} class="btn-ghost">Email me</a>
+        </div>
+
+        <dl class="mt-12 divide-y divide-line border-y border-line text-sm">
+          <div class="flex gap-4 py-3">
+            <dt class="w-32 shrink-0 text-muted">WhatsApp</dt>
+            <dd>{site.whatsappDisplay}</dd>
+          </div>
+          <div class="flex gap-4 py-3">
+            <dt class="w-32 shrink-0 text-muted">Email</dt>
+            <dd class="break-all"><a href={`mailto:${site.email}`} class="underline decoration-gold">{site.email}</a></dd>
+          </div>
+          <div class="flex gap-4 py-3">
+            <dt class="w-32 shrink-0 text-muted">Instagram</dt>
+            <dd>
+              <a href={`https://instagram.com/${site.instagram}`} rel="noopener" class="underline decoration-gold"
+                >@{site.instagram}</a
+              >
+            </dd>
+          </div>
+          <div class="flex gap-4 py-3">
+            <dt class="w-32 shrink-0 text-muted">Where</dt>
+            <dd>
+              {site.address.line1}<br />
+              {site.address.city}, {site.address.country}
+            </dd>
+          </div>
+          <div class="flex gap-4 py-3">
+            <dt class="w-32 shrink-0 text-muted">Hours</dt>
+            <dd>Most days, 8am–8pm Sri Lanka time (UTC+5:30)</dd>
+          </div>
+          <div class="flex gap-4 py-3">
+            <dt class="w-32 shrink-0 text-muted">In person</dt>
+            <dd>
+              If you are travelling in Sri Lanka, say so — buyers are welcome to see stones in daylight in
+              {site.address.city}.
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Email fallback for buyers who will not open WhatsApp. -->
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <form
+          name="enquiry"
+          method="POST"
+          data-netlify={useNetlify ? 'true' : undefined}
+          netlify-honeypot={useNetlify ? 'company' : undefined}
+          action={useNetlify ? '/thanks' : site.formAction}
+          class="rounded-sm border border-line bg-white p-6"
+        >
+          {useNetlify && <input type="hidden" name="form-name" value="enquiry" />}
+          <input type="hidden" name="_redirect" value="/thanks" />
+          <p class="hidden">
+            <label>Leave this empty <input name="company" /></label>
+          </p>
+
+          <h2 class="font-display text-xl">Or send a message here</h2>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            It lands in the same inbox. Include a SKU if you are asking about a particular stone.
+          </p>
+
+          <div class="mt-5 space-y-4">
+            <div>
+              <label for="name" class="text-xs uppercase tracking-widest text-muted">Your name</label>
+              <input
+                id="name"
+                name="name"
+                required
+                autocomplete="name"
+                class="mt-1.5 w-full rounded-sm border border-line px-3 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label for="email" class="text-xs uppercase tracking-widest text-muted">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                class="mt-1.5 w-full rounded-sm border border-line px-3 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label for="sku" class="text-xs uppercase tracking-widest text-muted">SKU (optional)</label>
+              <input
+                id="sku"
+                name="sku"
+                placeholder="CS-0142"
+                class="mt-1.5 w-full rounded-sm border border-line px-3 py-2.5 text-sm"
+              />
+            </div>
+            <div>
+              <label for="message" class="text-xs uppercase tracking-widest text-muted">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+                class="mt-1.5 w-full rounded-sm border border-line px-3 py-2.5 text-sm"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary mt-6 w-full">Send</button>
+          <p class="mt-3 text-xs leading-relaxed text-muted">
+            No newsletter, no list, no third party. Your address is used to answer you and nothing else.
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</Base>

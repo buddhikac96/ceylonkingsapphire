@@ -1,0 +1,63 @@
+---
+import GemImage from './GemImage.astro';
+import StatusBadge from './StatusBadge.astro';
+import type { Stone } from '../lib/stones';
+import { formatCarat, urlOf } from '../lib/stones';
+
+interface Props {
+  stone: Stone;
+  eager?: boolean;
+}
+
+const { stone, eager = false } = Astro.props;
+
+// Everything the client-side filter needs, so filtering never touches the network.
+const searchText = `${stone.sku} ${stone.title} ${stone.variety} ${stone.colour} ${stone.shape}`.toLowerCase();
+---
+
+<article
+  class="stone-card group"
+  data-stone
+  data-sku={stone.sku}
+  data-variety={stone.variety}
+  data-colour={stone.colour}
+  data-shape={stone.shape}
+  data-treatment={stone.treatment}
+  data-carat={stone.carat}
+  data-status={stone.status}
+  data-search={searchText}
+>
+  <a href={urlOf(stone)} class="block no-underline">
+    <div class="relative aspect-square overflow-hidden rounded-sm bg-sand">
+      <GemImage
+        src={stone.images[0]}
+        alt={`${stone.title}, ${formatCarat(stone.carat)} ${stone.shape.toLowerCase()} cut`}
+        eager={eager}
+        imgClass="transition duration-700 group-hover:scale-[1.03]"
+      />
+      {
+        stone.status !== 'available' && (
+          <StatusBadge status={stone.status} class="absolute left-3 top-3 backdrop-blur" />
+        )
+      }
+    </div>
+
+    <div class="mt-3">
+      <p class="text-[11px] uppercase tracking-widest text-muted">{stone.sku}</p>
+      <h3 class="mt-1 font-display text-lg leading-snug text-ink">{stone.title}</h3>
+      <p class="mt-1 text-sm text-muted">
+        {formatCarat(stone.carat)} · {stone.shape}
+      </p>
+      <p
+        class:list={[
+          'mt-2 inline-block rounded-full px-2 py-0.5 text-[11px] tracking-wide',
+          stone.treatment === 'Unheated'
+            ? 'bg-white text-ink ring-1 ring-line'
+            : 'bg-sand text-muted ring-1 ring-line',
+        ]}
+      >
+        {stone.treatment === 'Unspecified' ? 'Treatment unspecified' : stone.treatment}
+      </p>
+    </div>
+  </a>
+</article>

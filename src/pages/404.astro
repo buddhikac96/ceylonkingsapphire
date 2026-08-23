@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { stones, slugOf } from '../lib/stones';
+
+// Stone pages are lowercase, but a buyer pasting a SKU from an Instagram DM will
+// type CS-0142. Rather than lose them, recover the URL on the client.
+const slugs = stones.map((stone) => slugOf(stone));
+---
+
+<Base title="Page not found" description="That page does not exist." noindex>
+  <div class="wrap py-28 text-center">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-4 font-display text-4xl">That page is not here.</h1>
+    <p class="mx-auto mt-5 max-w-md text-[16px] leading-relaxed text-muted">
+      Stone pages stay up forever, including after a stone sells, so a link that once worked should still work. If you
+      have a SKU, search for it — and if you got here from a link of mine, tell me and I will fix it.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/collection" class="btn-primary">Search the collection</a>
+      <a href="/" class="btn-ghost">Home</a>
+    </div>
+  </div>
+</Base>
+
+<script is:inline define:vars={{ slugs }}>
+  const match = location.pathname.replace(/\.html$/, '').match(/^\/stone\/(.+)$/);
+  if (match) {
+    const wanted = decodeURIComponent(match[1]).toLowerCase();
+    if (slugs.includes(wanted)) {
+      location.replace(`/stone/${wanted}`);
+    } else {
+      // Not a stone we know — send the SKU into the collection search.
+      location.replace(`/collection?q=${encodeURIComponent(wanted)}`);
+    }
+  }
+</script>

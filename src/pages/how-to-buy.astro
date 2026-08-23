@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../../site.config.mjs';
+
+const steps = [
+  {
+    id: 'inquire',
+    n: '01',
+    title: 'You ask',
+    body: [
+      `Every stone page has a WhatsApp button that opens a message with the SKU already written in it. You do not have to type anything, fill in a form, or create an account. If you would rather use email, ${site.email} reaches the same person.`,
+      'Ask me anything: more photographs, a video under different lights, what the stone looks like next to a coin, whether it will work in the setting you have in mind. I would rather answer twenty questions than have a stone come back.',
+    ],
+  },
+  {
+    id: 'reserve',
+    n: '02',
+    title: 'I hold it',
+    body: [
+      'If you want time to think, say so and I will mark the stone reserved on the site for 48 hours, free, no deposit. The listing changes to "Reserved" so nobody else starts a conversation about it.',
+      'Beyond 48 hours I will ask for a deposit or release it. I will tell you either way rather than quietly selling it out from under you.',
+    ],
+  },
+  {
+    id: 'certification',
+    n: '03',
+    title: 'You verify it, if you want to',
+    body: [
+      'Some stones on this site already have a lab report in hand — the listing says so, by name of the lab. For the rest, certification is available on request: you choose the lab, I send the stone, and you pay the lab fee at cost with no markup from me.',
+      'Realistic figures: a GIA or GRS report runs roughly USD 100–250 depending on the stone and the tests, and takes two to four weeks. The National Gem and Jewellery Authority here in Sri Lanka is faster and cheaper and is well regarded for Ceylon material.',
+      'For any sapphire or ruby where the listing says unheated, I would encourage you to get the report. It is the fact that carries the value, and you should not take it on my word alone.',
+    ],
+  },
+  {
+    id: 'payment',
+    n: '04',
+    title: 'You pay',
+    body: [
+      'Bank transfer for most orders — I will send full bank details, in my own name, matching the name on this site. Wise works well and is what most overseas buyers use; the fees are lower than a SWIFT transfer and it arrives in a day or two.',
+      'For smaller stones I can take PayPal, where you have buyer protection and I absorb the fee. For a first purchase with someone new, I am happy to use an escrow service if you prefer — you pay the escrow, I ship, you inspect, the escrow releases. It costs a little and it removes the entire question of trust.',
+      'Payment is in full before shipping. I do not take card payments on this site — there is no checkout here, and any page anywhere that asks for card details in this business name is not mine.',
+    ],
+  },
+  {
+    id: 'shipping',
+    n: '05',
+    title: 'It ships',
+    body: [
+      `Stones leave ${site.address.city} within two working days of payment clearing, by ${site.policy.shippingCarrier}, fully insured for the purchase value, signature required. Transit is typically ${site.policy.shippingDays} to the US, EU and Australia.`,
+      'You get the tracking number the same day it ships, and a photograph of the sealed parcel and the customs declaration. Sri Lanka requires an export permit for gemstones; I handle that, it is included, and it is the reason parcels leave on day two rather than day one.',
+      'Import duty and taxes at your end are yours to pay and vary by country — for most buyers in the EU that means VAT on arrival, in Australia GST above the threshold, in the US usually nothing on a stone of this value. I declare the true value. I will not under-declare a parcel, and you should be wary of any seller who offers to.',
+    ],
+  },
+  {
+    id: 'returns',
+    n: '06',
+    title: 'If it is wrong, send it back',
+    body: [
+      `You have ${site.policy.returnDays} days from delivery to return any stone for a full refund of the purchase price. No reason required. The stone must come back in the condition it left — unset, unaltered, in the same packaging, insured and tracked.`,
+      'Return postage is yours, unless the stone was not as described — wrong weight, wrong treatment, undisclosed damage — in which case I pay the shipping both ways and refund in full.',
+      'Refunds go back the way the money came, within two working days of the stone arriving here. Once a stone has been set into jewellery it cannot come back, for reasons I hope are obvious.',
+    ],
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How do I buy a gemstone from this site?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'There is no cart or checkout. Every stone page opens a WhatsApp message with the SKU prefilled, or you can email. Payment is by bank transfer, Wise, PayPal or escrow, and the stone ships insured after payment clears.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I get the stone certified before I pay?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. You choose the lab — GIA, GRS or the Sri Lankan NGJA — and pay the lab fee at cost. Reports typically run USD 100–250 and take two to four weeks. Some stones already have a report in hand, stated on the listing.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the return policy?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `${site.policy.returnDays} days from delivery, full refund of the purchase price, no reason required, provided the stone is returned unset and insured. If the stone was not as described, return shipping is paid by the seller.`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How are gemstones shipped internationally?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `By ${site.policy.shippingCarrier}, fully insured, signature required, typically ${site.policy.shippingDays} to the US, EU and Australia. A Sri Lankan gem export permit is arranged by the seller and included in the price. Import duty and taxes are the buyer's responsibility and the parcel is declared at true value.`,
+      },
+    },
+  ],
+};
+---
+
+<Base
+  title="How to buy"
+  description="How buying a loose Ceylon gemstone from Sri Lanka actually works: enquiry, reserving, certification, payment, insured shipping, and a 7-day return."
+  jsonLd={[faqLd]}
+>
+  <div class="wrap py-12 sm:py-16">
+    <header class="max-w-prose">
+      <p class="eyebrow">How to buy</p>
+      <h1 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">
+        What happens between a message and a stone in your hand
+      </h1>
+      <p class="mt-6 text-[17px] leading-relaxed text-muted">
+        You are considering sending a significant amount of money to a stranger on the other side of the world. Every
+        step of that is written out below, including the parts that cost you money and the parts where you should be
+        careful. If anything here is unclear, ask me before you pay, not after.
+      </p>
+    </header>
+
+    <nav aria-label="On this page" class="mt-10 flex flex-wrap gap-2">
+      {
+        steps.map((step) => (
+          <a
+            href={`#${step.id}`}
+            class="rounded-full border border-line bg-white px-4 py-1.5 text-xs no-underline transition hover:border-ink"
+          >
+            {step.title}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="mt-14 space-y-14">
+      {
+        steps.map((step) => (
+          <section id={step.id} class="grid gap-6 scroll-mt-28 sm:grid-cols-[80px_1fr] lg:gap-10">
+            <p class="font-display text-3xl text-gold">{step.n}</p>
+            <div>
+              <h2 class="font-display text-2xl">{step.title}</h2>
+              <div class="prose-editorial mt-4">
+                {step.body.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <section class="mt-20 max-w-prose rounded-sm border border-line bg-sand/50 p-6">
+      <h2 class="font-display text-xl">Things worth being suspicious about — anywhere, not just here</h2>
+      <ul class="prose-editorial mt-4">
+        <li>A seller who will not state treatment until you ask. It should be on the listing.</li>
+        <li>Prices far below everyone else for the same description. Something in the description is wrong.</li>
+        <li>Photographs that look like other sellers' photographs. Reverse image search them.</li>
+        <li>Pressure to decide today. Nothing in this trade needs to happen today.</li>
+        <li>An offer to under-declare the parcel value at customs. That is your legal exposure, not theirs.</li>
+        <li>No physical address, no face, no name. Including on this site — check that mine are there.</li>
+      </ul>
+    </section>
+
+    <section class="mt-16 rounded-sm border border-line bg-white px-6 py-12 text-center">
+      <h2 class="font-display text-2xl">Still have a question?</h2>
+      <p class="mx-auto mt-3 max-w-md text-[16px] leading-relaxed text-muted">
+        Ask it before you buy. I answer my own messages, and a question about escrow or customs is not a bother — it is
+        the sign of a buyer who has done this properly.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <WhatsAppButton
+          message="Hello — I read your how-to-buy page and I have a question."
+          label="Ask before you buy"
+        />
+        <a href="/contact" class="btn-ghost">Other ways to reach me</a>
+      </div>
+    </section>
+  </div>
+</Base>

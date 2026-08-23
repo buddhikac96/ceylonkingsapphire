@@ -1,0 +1,75 @@
+---
+import { site } from '../../site.config.mjs';
+
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const links = [
+  { href: '/collection', label: 'Collection' },
+  { href: '/birthstones', label: 'Birthstones' },
+  { href: '/about', label: 'About' },
+  { href: '/how-to-buy', label: 'How to buy' },
+  { href: '/contact', label: 'Contact' },
+];
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
+  <div class="wrap flex items-center justify-between gap-4 py-4">
+    <a href="/" class="no-underline">
+      <span class="block font-display text-xl leading-none tracking-tight">{site.name}</span>
+      <span class="mt-1 block text-[10px] uppercase tracking-widest text-muted">
+        {site.address.city}, {site.address.country}
+      </span>
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+            class:list={[
+              'text-sm no-underline transition',
+              isActive(link.href) ? 'text-ink' : 'text-muted hover:text-ink',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      type="button"
+      id="nav-toggle"
+      class="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      <span class="sr-only">Menu</span>
+      <svg viewBox="0 0 20 20" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" aria-label="Primary, mobile" class="hidden border-t border-line md:hidden">
+    <div class="wrap flex flex-col py-2">
+      {
+        links.map((link) => (
+          <a href={link.href} class="border-b border-line/60 py-3 text-sm no-underline last:border-0">
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('hidden') === false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

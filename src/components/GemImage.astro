@@ -1,0 +1,58 @@
+---
+/**
+ * Renders one processed photograph.
+ *
+ * The JSON holds the original path (`/img/cs-0142-1.jpg`). `npm run images`
+ * turns each original into WebP + JPEG at three widths and records its real
+ * dimensions in src/data/image-manifest.json, so every <img> ships with
+ * width/height and the page never reflows as photos load.
+ */
+import manifest from '../data/image-manifest.json';
+import { WIDTHS, baseOf } from '../lib/images.mjs';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  /** Above-the-fold images opt out of lazy loading. */
+  eager?: boolean;
+  class?: string;
+  imgClass?: string;
+}
+
+const {
+  src,
+  alt,
+  sizes = '(min-width: 1024px) 320px, (min-width: 640px) 45vw, 92vw',
+  eager = false,
+  class: className = '',
+  imgClass = '',
+} = Astro.props;
+
+const base = baseOf(src);
+const entry = (manifest as Record<string, { width: number; height: number }>)[base];
+const ratio = entry ? entry.height / entry.width : 1;
+
+// Never upscale past the original.
+const widths = WIDTHS.filter((w) => !entry || w <= entry.width);
+const usable = widths.length ? widths : [WIDTHS[0]];
+const fallbackWidth = usable[Math.min(1, usable.length - 1)];
+
+const srcset = (ext: string) => usable.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+---
+
+<picture class={className}>
+  <source type="image/webp" srcset={srcset('webp')} sizes={sizes} />
+  <img
+    src={`${base}-${fallbackWidth}.jpg`}
+    srcset={srcset('jpg')}
+    sizes={sizes}
+    width={fallbackWidth}
+    height={Math.round(fallbackWidth * ratio)}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding={eager ? 'sync' : 'async'}
+    class={`h-full w-full bg-sand object-cover ${imgClass}`}
+  />
+</picture>

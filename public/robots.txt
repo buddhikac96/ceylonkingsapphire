@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Stone pages stay indexable after they sell — sold pages are proof of trade.
+Sitemap: https://ceylongemcatalog.example/sitemap.xml

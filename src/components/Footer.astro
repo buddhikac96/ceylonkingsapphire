@@ -1,0 +1,58 @@
+---
+import { site } from '../../site.config.mjs';
+import { whatsappLink } from '../lib/stones';
+
+const year = new Date().getFullYear();
+const wa = whatsappLink(site.whatsappNumber, `Hello — I found you through your website.`);
+---
+
+<footer class="mt-24 border-t border-line bg-sand/50">
+  <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-display text-lg">{site.name}</p>
+      <p class="mt-2 text-sm leading-relaxed text-muted">{site.tagline}</p>
+    </div>
+
+    <div>
+      <p class="eyebrow">Browse</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="text-muted no-underline hover:text-ink" href="/collection">The collection</a></li>
+        <li><a class="text-muted no-underline hover:text-ink" href="/birthstones">Birthstones</a></li>
+        <li><a class="text-muted no-underline hover:text-ink" href="/about">About {site.owner.name}</a></li>
+        <li><a class="text-muted no-underline hover:text-ink" href="/how-to-buy">How to buy</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow">Talk to me</p>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li>
+          <a class="text-muted no-underline hover:text-ink" href={wa} rel="noopener">WhatsApp {site.whatsappDisplay}</a>
+        </li>
+        <li><a class="text-muted no-underline hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>
+          <a class="text-muted no-underline hover:text-ink" href={`https://instagram.com/${site.instagram}`} rel="noopener"
+            >@{site.instagram}</a
+          >
+        </li>
+        <li><a class="text-muted no-underline hover:text-ink" href="/contact">Contact page</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow">Where I am</p>
+      <address class="mt-3 text-sm not-italic leading-relaxed text-muted">
+        {site.owner.name}<br />
+        {site.address.line1}<br />
+        {site.address.city}, {site.address.country}
+      </address>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="wrap flex flex-col gap-2 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name}. Every stone photographed by me, in daylight, unretouched.</p>
+      <p>Prices on request. No cart, no checkout — just a conversation.</p>
+    </div>
+  </div>
+</footer>

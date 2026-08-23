@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import GemImage from '../../components/GemImage.astro';
+import { months, primaryStonesFor, alternativeStonesFor } from '../../data/birthstones';
+
+const cards = months.map((month) => {
+  const primary = primaryStonesFor(month);
+  const alternative = alternativeStonesFor(month);
+  const cover = primary[0] ?? alternative[0];
+  return { month, count: primary.length, hasPrimary: primary.length > 0, cover };
+});
+---
+
+<Base
+  title="Birthstones"
+  description="The twelve birthstone months, and what Sri Lanka actually produces for each of them — including the two months where the honest answer is nothing."
+>
+  <div class="wrap py-12 sm:py-16">
+    <header class="max-w-prose">
+      <p class="eyebrow">Birthstones</p>
+      <h1 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">Twelve months, honestly assigned</h1>
+      <div class="prose-editorial mt-6">
+        <p>
+          The modern birthstone list was standardised by American jewellers in 1912 and has been amended by committee
+          ever since — spinel was only added to August in 2016. It is a marketing document with some genuinely old
+          traditions inside it.
+        </p>
+        <p>
+          Sri Lanka produces the birthstone for six months outright, and produces them well: garnet, moonstone,
+          alexandrite, ruby, spinel, sapphire and zircon all come out of this island. For the rest, I will tell you
+          what the honest Ceylon alternative is — and for April and May, that there isn't one.
+        </p>
+      </div>
+    </header>
+
+    <div class="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+      {
+        cards.map(({ month, count, hasPrimary, cover }) => (
+          <a href={`/birthstones/${month.slug}`} class="group block no-underline">
+            <div class="aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+              {cover && (
+                <GemImage
+                  src={cover.images[0]}
+                  alt={`${month.name} birthstone — ${cover.title}`}
+                  sizes="(min-width: 1024px) 280px, 45vw"
+                  imgClass="transition duration-700 group-hover:scale-[1.03]"
+                />
+              )}
+            </div>
+            <h2 class="mt-3 font-display text-xl">{month.name}</h2>
+            <p class="mt-1 text-sm text-muted">{month.traditional.join(', ')}</p>
+            <p class="mt-1 text-xs text-muted">
+              {hasPrimary
+                ? `${count} in the collection`
+                : 'Not found in Sri Lanka — see the alternative'}
+            </p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Base>

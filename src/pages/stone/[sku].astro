@@ -1,0 +1,312 @@
+---
+import Base from '../../layouts/Base.astro';
+import GemImage from '../../components/GemImage.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import StoneCard from '../../components/StoneCard.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { site } from '../../../site.config.mjs';
+import {
+  stones,
+  formatCarat,
+  metaDescriptionOf,
+  relatedStones,
+  stoneInquiryMessage,
+  urlOf,
+  type Stone,
+} from '../../lib/stones';
+import { monthsForStone } from '../../data/birthstones';
+import { processed } from '../../lib/images.mjs';
+
+export function getStaticPaths() {
+  return stones.map((stone) => ({ params: { sku: stone.sku.toLowerCase() }, props: { stone } }));
+}
+
+interface Props {
+  stone: Stone;
+}
+
+const { stone } = Astro.props;
+const related = relatedStones(stone, 3);
+const months = monthsForStone(stone);
+const pageUrl = new URL(urlOf(stone), site.url).href;
+
+const captions = ['Face-up, in daylight', 'In my hand, for scale', 'From the side'];
+
+const treatmentNote: Record<Stone['treatment'], string> = {
+  Unheated:
+    'Never heated or treated in any way. Unheated stones of the same colour are worth substantially more than heated ones — this is the fact worth checking hardest, on any site.',
+  Heated:
+    'Heated, the oldest and most common treatment in the trade. It is permanent and stable, it is disclosed here as it should be everywhere, and the price reflects it.',
+  Unspecified:
+    'I do not know, and I will not guess. The stone came without a treatment history. I can send it to a lab before it ships if this matters to you — and for corundum, it should.',
+};
+
+const specs = [
+  { label: 'SKU', value: stone.sku },
+  { label: 'Variety', value: stone.variety },
+  { label: 'Weight', value: formatCarat(stone.carat) },
+  { label: 'Shape', value: stone.shape },
+  { label: 'Colour', value: stone.colourDescription },
+  { label: 'Treatment', value: stone.treatment === 'Unspecified' ? 'Unspecified' : stone.treatment },
+  { label: 'Origin', value: stone.origin },
+  { label: 'Certification', value: stone.certification },
+];
+
+const availability = {
+  available: 'https://schema.org/InStock',
+  reserved: 'https://schema.org/PreOrder',
+  sold: 'https://schema.org/SoldOut',
+}[stone.status];
+
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: stone.title,
+  sku: stone.sku,
+  description: stone.description,
+  image: stone.images.map((img) => new URL(processed(img, 1600), site.url).href),
+  url: pageUrl,
+  material: stone.variety,
+  color: stone.colour,
+  weight: { '@type': 'QuantitativeValue', value: stone.carat, unitCode: 'CTM' },
+  brand: { '@type': 'Brand', name: site.name },
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Treatment', value: stone.treatment },
+    { '@type': 'PropertyValue', name: 'Shape', value: stone.shape },
+    { '@type': 'PropertyValue', name: 'Origin', value: stone.origin },
+    { '@type': 'PropertyValue', name: 'Certification', value: stone.certification },
+  ],
+  // No price in v1 by stakeholder decision — see the spec, §10. Availability and
+  // seller are still worth emitting; add `price` here the day pricing goes live.
+  offers: {
+    '@type': 'Offer',
+    availability,
+    priceCurrency: 'USD',
+    url: pageUrl,
+    seller: { '@type': 'Organization', name: site.name },
+  },
+};
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Collection', item: new URL('/collection', site.url).href },
+    { '@type': 'ListItem', position: 3, name: stone.title, item: pageUrl },
+  ],
+};
+
+// Built by concatenation on purpose: nested template literals inside frontmatter
+// trip the Astro compiler's scanner.
+const mailSubject = encodeURIComponent('Enquiry: ' + stone.sku + ' — ' + stone.title);
+const mailBody = encodeURIComponent(
+  "Hello,\n\nI'm interested in " + stone.sku + ' (' + stone.title + ', ' + formatCarat(stone.carat) + ').\n\n',
+);
+const mailto = 'mailto:' + site.email + '?subject=' + mailSubject + '&body=' + mailBody;
+---
+
+<Base
+  title={`${stone.title} — ${formatCarat(stone.carat)} (${stone.sku})`}
+  description={metaDescriptionOf(stone)}
+  image={processed(stone.images[0])}
+  jsonLd={[productLd, breadcrumbLd]}
+>
+  <div class="wrap py-6 sm:py-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted">
+      <a href="/" class="no-underline hover:text-ink">Home</a>
+      <span class="px-1.5">/</span>
+      <a href="/collection" class="no-underline hover:text-ink">Collection</a>
+      <span class="px-1.5">/</span>
+      <span class="text-ink">{stone.sku}</span>
+    </nav>
+
+    <div class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
+      <!-- ---------------------------------------------------------- photographs -->
+      <div>
+        <div
+          class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0 lg:block lg:space-y-4 lg:overflow-visible"
+        >
+          {
+            stone.images.map((image, i) => (
+              <figure class="w-[86%] shrink-0 snap-center sm:w-[70%] lg:w-full">
+                <div class="aspect-square overflow-hidden rounded-sm bg-sand">
+                  <GemImage
+                    src={image}
+                    alt={`${stone.title} — ${captions[i] ?? 'additional view'}`}
+                    sizes="(min-width: 1024px) 620px, 86vw"
+                    eager={i === 0}
+                  />
+                </div>
+                <figcaption class="mt-2 text-xs text-muted">{captions[i] ?? 'Additional view'}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        {
+          stone.images.length > 1 && (
+            <p class="mt-1 text-xs text-muted lg:hidden">Swipe for more photographs</p>
+          )
+        }
+
+        {
+          stone.video && (
+            <video
+              class="mt-4 w-full rounded-sm bg-sand"
+              src={stone.video}
+              controls
+              playsinline
+              preload="none"
+              aria-label={`Video of ${stone.title}`}
+            />
+          )
+        }
+      </div>
+
+      <!-- --------------------------------------------------------------- detail -->
+      <div class="lg:sticky lg:top-24 lg:self-start">
+        <div class="flex items-center gap-3">
+          <p class="text-[11px] uppercase tracking-widest text-muted">{stone.sku}</p>
+          <StatusBadge status={stone.status} />
+        </div>
+
+        <h1 class="mt-3 font-display text-3xl leading-tight sm:text-4xl">{stone.title}</h1>
+        <p class="mt-2 text-[17px] text-muted">
+          {formatCarat(stone.carat)} · {stone.shape} · {stone.origin}
+        </p>
+
+        <div class="prose-editorial mt-6 text-[16px]">
+          <p>{stone.description}</p>
+        </div>
+
+        <!-- Treatment gets its own block. It is the single most value-relevant fact here. -->
+        <div
+          class:list={[
+            'mt-7 rounded-sm border p-4',
+            stone.treatment === 'Unheated' ? 'border-gold/40 bg-gold/5' : 'border-line bg-sand/50',
+          ]}
+        >
+          <p class="text-[11px] uppercase tracking-widest text-muted">Treatment</p>
+          <p class="mt-1 font-display text-xl">{stone.treatment}</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{treatmentNote[stone.treatment]}</p>
+        </div>
+
+        <!-- ------------------------------------------------------------- the ask -->
+        <div class="mt-7">
+          {
+            stone.status === 'available' && (
+              <>
+                <WhatsAppButton message={stoneInquiryMessage(stone)} class="w-full" />
+                <p class="mt-2 text-center text-xs text-muted">
+                  Opens WhatsApp with {stone.sku} already written. No form, no account.
+                </p>
+              </>
+            )
+          }
+          {
+            stone.status === 'reserved' && (
+              <>
+                <WhatsAppButton
+                  message={stoneInquiryMessage(stone)}
+                  label="Ask to be next in line"
+                  class="w-full"
+                />
+                <p class="mt-2 text-center text-xs text-muted">
+                  Reserved for another buyer pending payment. Deals do fall through — I will tell you honestly where
+                  this one stands.
+                </p>
+              </>
+            )
+          }
+          {
+            stone.status === 'sold' && (
+              <div class="rounded-sm border border-line bg-sand/60 p-5 text-center">
+                <p class="font-display text-xl">This stone has been sold.</p>
+                <p class="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-muted">
+                  Its page stays up so you can see what has actually left here, not only what is still on the shelf.
+                </p>
+                <a
+                  href={`https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(stoneInquiryMessage(stone))}`}
+                  rel="noopener"
+                  class="mt-4 inline-block text-sm text-ink underline decoration-gold"
+                >
+                  Ask me about something similar
+                </a>
+              </div>
+            )
+          }
+
+          {
+            stone.status !== 'sold' && (
+              <p class="mt-3 text-center text-xs text-muted">
+                Prefer email? <a href={mailto} class="text-ink underline decoration-gold">Write to me instead</a> — I
+                answer both, usually within a day.
+              </p>
+            )
+          }
+        </div>
+
+        <!-- --------------------------------------------------------------- specs -->
+        <dl class="mt-8 divide-y divide-line border-y border-line text-sm">
+          {
+            specs.map((spec) => (
+              <div class="flex gap-4 py-2.5">
+                <dt class="w-32 shrink-0 text-muted">{spec.label}</dt>
+                <dd class="text-ink">{spec.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <p class="mt-4 text-xs leading-relaxed text-muted">
+          Weight is measured on a calibrated carat scale in {site.address.city}. Colour is described as I see it in
+          daylight; photographs are unretouched, but no screen is colour-accurate. Ask me for more pictures — I will
+          send them the same day.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs">
+          <a href="/how-to-buy" class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
+            How buying works →
+          </a>
+          <a href="/how-to-buy#returns" class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
+            {site.policy.returnDays}-day returns →
+          </a>
+          <a href="/about" class="text-muted no-underline underline-offset-4 hover:text-ink hover:underline">
+            Who I am →
+          </a>
+        </div>
+
+        {
+          months.length > 0 && (
+            <p class="mt-6 text-xs text-muted">
+              Birthstone for{' '}
+              {months.map((m, i) => (
+                <>
+                  {i > 0 && ', '}
+                  <a href={`/birthstones/${m.slug}`} class="text-ink underline decoration-gold">
+                    {m.name}
+                  </a>
+                </>
+              ))}
+              .
+            </p>
+          )
+        }
+      </div>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="mt-24">
+          <h2 class="font-display text-2xl">Stones like this one</h2>
+          <div class="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3">
+            {related.map((r) => (
+              <StoneCard stone={r} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</Base>

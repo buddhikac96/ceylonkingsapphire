@@ -1,0 +1,36 @@
+---
+import { site } from '../../site.config.mjs';
+
+const points = [
+  {
+    title: 'Treatment on every listing',
+    body: 'Heated, unheated or unspecified — stated on the page, not on request. If I do not know, it says so.',
+  },
+  {
+    title: 'One person, one name, one town',
+    body: `${site.owner.name}, in ${site.address.city}. You can see my face on the about page and message the same number every time.`,
+  },
+  {
+    title: 'Certification, honestly',
+    body: 'Some stones have a lab report in hand. The rest can be certified before shipping, at your choice of lab, at cost.',
+  },
+  {
+    title: `${site.policy.returnDays}-day return`,
+    body: `Shipped insured by ${site.policy.shippingCarrier}. If the stone is not what the page said it was, send it back.`,
+  },
+];
+---
+
+<section class="bg-sand/60">
+  <div class="wrap grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      points.map((point, i) => (
+        <div>
+          <p class="font-display text-sm text-gold">{String(i + 1).padStart(2, '0')}</p>
+          <h3 class="mt-2 text-base font-medium">{point.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{point.body}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
