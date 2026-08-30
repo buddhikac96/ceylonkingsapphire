@@ -19,14 +19,18 @@ const varietyCount = new Set(stones.map((s) => s.variety)).size;
   <!-- ------------------------------------------------------------------- hero -->
   <section class="wrap grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
     <div class="order-2 lg:order-1">
-      <p class="eyebrow">{site.address.city}, {site.address.country}</p>
+      <p class="eyebrow">{site.owner.town}, {site.address.city} · {site.address.country}</p>
       <h1 class="mt-4 font-display text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
-        Stones from the gravel<br class="hidden sm:block" /> they were washed out of.
+        Discover the timeless beauty<br class="hidden sm:block" /> of Ceylon sapphires.
       </h1>
       <p class="mt-6 max-w-prose text-[17px] leading-relaxed text-muted">
-        I am {site.owner.name}. I buy rough at the pit heads around {site.address.city}, have it cut here, photograph
-        every stone myself, and sell it to you directly — no showroom in between, no markup for one. Right now there
-        are {availableCount} stones available across {varietyCount} species.
+        Welcome to <span class="text-ink">{site.name}</span>, where the natural beauty and heritage of Sri Lankan
+        gemstones meet trusted craftsmanship and modern service. Sourced from the renowned gemstone regions of Sri
+        Lanka, our collection features carefully selected natural sapphires and precious gemstones chosen for their
+        exceptional colour, clarity, character and authenticity.
+      </p>
+      <p class="mt-4 max-w-prose text-[17px] leading-relaxed text-muted">
+        Right now there are {availableCount} stones available across {varietyCount} species.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={withBase('/collection')} class="btn-primary">See the collection</a>
@@ -86,21 +90,22 @@ const varietyCount = new Set(stones.map((s) => s.variety)).size;
   <section class="bg-sand/60">
     <div class="wrap grid gap-12 py-20 lg:grid-cols-2 lg:items-center lg:gap-20">
       <div>
-        <p class="eyebrow">Ratnapura</p>
-        <h2 class="mt-3 font-display text-3xl leading-tight">The city whose name means "city of gems"</h2>
+        <p class="eyebrow">Our heritage</p>
+        <h2 class="mt-3 font-display text-3xl leading-tight">
+          From the heart of Sri Lanka to the world
+        </h2>
         <div class="prose-editorial mt-6">
           <p>
-            The gravels under this valley have been worked for two thousand years. Ptolemy knew about them. Marco Polo
-            wrote about a ruby the size of a man's fist here. The mines are still mostly hand-dug shafts, timber-lined,
-            pumped out with a diesel engine and worked by four or five men who split the find.
+            With a passion for gemstones passed down through generations, we are committed to bringing the beauty of
+            Ceylon gemstones to collectors, jewellery enthusiasts and customers around the world. Every gemstone is
+            selected with care and presented with transparency, with a strong focus on authenticity, quality and
+            customer trust.
           </p>
-          <p>
-            I grew up two streets from the market where those men bring what they wash out. That is the whole advantage
-            I have, and it is the reason a stone costs less from me than from a dealer who bought it from a dealer who
-            bought it from me.
+          <p class="text-ink">
+            From the heart of Sri Lanka to the world — discover a gemstone that tells its own story.
           </p>
         </div>
-        <a href={withBase('/about')} class="btn-ghost mt-8">Read the longer version</a>
+        <a href={withBase('/about')} class="btn-ghost mt-8">Meet the founder</a>
       </div>
 
       <div class="grid grid-cols-2 gap-4">

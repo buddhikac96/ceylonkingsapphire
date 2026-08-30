@@ -15,24 +15,26 @@ export const site = {
    */
   base: '/ceylonkingsapphire',
 
-  name: 'Ceylon Gem Catalog', // TODO: the real brand name, matching Instagram
-  tagline: 'Loose Ceylon gemstones, dug and cut where they were found.',
+  name: 'Ceylon King Sapphire',
+  tagline: 'Natural Ceylon sapphires and precious gemstones, straight from Sri Lanka.',
   description:
-    'A small, hand-picked collection of loose Ceylon sapphires, spinels, moonstones and rarer Sri Lankan stones — sold direct from Ratnapura by the person who sourced them.',
+    'Natural Ceylon sapphires and precious gemstones from the renowned gemstone regions of Sri Lanka — selected for colour, clarity, character and authenticity, and sold direct by the family that sources them.',
 
   /** The human being. Anonymity is fatal in this category — fill this in. */
   owner: {
-    name: 'Nuwan Perera', // TODO: real name
-    role: 'Gem dealer, Ratnapura',
-    location: 'Ratnapura, Sabaragamuwa Province, Sri Lanka',
+    name: 'Nuwan Madhawa',
+    role: 'Founder, Ceylon King Sapphire',
+    /** Short line shown under the portrait, beneath the name. */
+    town: 'Pelmadulla',
+    location: 'Pelmadulla, Ratnapura, Sri Lanka',
     /** Portrait shown on /about. A real face, not a stock photo. */
     portrait: '/img/owner.jpg', // TODO: real photograph
   },
 
   /** Digits only, country code first, no +, no spaces. Used to build wa.me links. */
-  whatsappNumber: '94771234567', // TODO: real WhatsApp business number
+  whatsappNumber: '94777337350',
   /** Human-readable version shown on the page. */
-  whatsappDisplay: '+94 77 123 4567', // TODO
+  whatsappDisplay: '+94 77 733 7350',
   email: 'hello@ceylongemcatalog.example', // TODO
   instagram: 'ceylongemcatalog', // TODO: handle without @
 
@@ -46,7 +48,7 @@ export const site = {
 
   /** Shown on /contact and in the footer. Being findable is part of being trusted. */
   address: {
-    line1: 'Gem Market Road', // TODO
+    line1: 'Pelmadulla', // TODO: street address
     city: 'Ratnapura',
     country: 'Sri Lanka',
   },

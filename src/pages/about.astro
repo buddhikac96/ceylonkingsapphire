@@ -22,89 +22,47 @@ const personLd = {
 ---
 
 <Base
-  title={`About ${site.owner.name}`}
-  description={`Who I am, where I work, and how stones get from a hand-dug shaft outside ${site.address.city} to your hand.`}
+  title={`About the founder — ${site.owner.name}`}
+  description={`The story behind ${site.name} — ${site.owner.name}, born and raised in ${site.owner.town}, ${site.address.city}, and the family gem trade he grew up in.`}
   image={processed(site.owner.portrait)}
   jsonLd={[personLd]}
 >
   <div class="wrap py-12 sm:py-16">
     <div class="grid gap-12 lg:grid-cols-[1fr_380px] lg:gap-20">
       <div>
-        <p class="eyebrow">About</p>
+        <p class="eyebrow">About the founder</p>
         <h1 class="mt-3 font-display text-4xl leading-tight sm:text-5xl">
-          One person, one town, one phone number
+          Welcome to {site.name}
         </h1>
 
         <div class="prose-editorial mt-8">
           <p>
-            My name is {site.owner.name}. I live and work in {site.address.city}, in the wet hills of Sabaragamuwa
-            Province, about ninety kilometres inland from Colombo. My grandfather worked a shaft at Kuruwita. My father
-            sold to the shops in Colombo that sold to tourists. I sell to you.
+            I’m {site.owner.name}, the proud owner of this gemstone business. Allow me to share my story and how
+            gemstones have been an integral part of my life.
           </p>
           <p>
-            That is the entire supply chain, and shortening it is the whole business. A stone that goes from a pit head
-            to a Colombo dealer to an exporter to a wholesaler in Bangkok to a jeweller in your city has been marked up
-            five times before it reaches a display case. The stone did not get better on the journey.
-          </p>
-
-          <h2>What I actually do</h2>
-          <p>
-            Most mornings I am at the market when the miners come in from the shafts around Pelmadulla, Kuruwita and
-            Elahera. Rough is sold in paper folds under daylight — never electric light, which flatters colour and
-            hides zoning. I buy what I can judge and leave what I cannot.
+            Born and raised in {site.owner.town}, a small town in {site.address.city}, Sri Lanka, I grew up surrounded
+            by the mesmerising beauty of gemstones. {site.owner.town} is world-famous for its natural blue and yellow
+            sapphires, and my family has deep roots in this precious trade. My grandfather owned a local gem business,
+            and from an early age, I was fascinated by the sparkle of gemstones and the craftsmanship that brought them
+            to life.
           </p>
           <p>
-            Cutting happens two streets from where I live, by a man I have used for eleven years. He cuts for colour
-            rather than for weight, which costs me carats and is the reason the stones on this site look brighter than
-            their weight suggests. Then I photograph everything myself, in daylight, against a plain surface, without
-            retouching.
-          </p>
-
-          <h2>Ratnapura</h2>
-          <p>
-            The name means "city of gems" and it is the oldest continuously worked gem field on earth. The stones sit in
-            an alluvial gravel called illam, three to fifteen metres down under paddy and river silt, and they are
-            reached the way they have been for centuries: a square shaft, timber-lined, hand-dug, worked by four or
-            five men who split the find between them. Modern equipment amounts to a diesel water pump.
+            Although my professional journey took me into the field of electronic engineering, my heart was always
+            drawn to the radiant world of gemstones. The passion for gems, instilled in me from childhood, inspired me
+            to combine the precision of engineering with the artistry of the gemstone trade. My dream is to transform
+            our family legacy into a global treasure, showcasing Sri Lanka’s finest gems to the world.
           </p>
           <p>
-            Sri Lanka has produced sapphire for at least two thousand years — Roman traders bought here, Ptolemy
-            recorded it, and the Star of India and the Blue Belle of Asia both came out of this ground. The island is
-            unusual in the range it produces: sapphire in every colour, ruby, spinel, chrysoberyl including cat's eye
-            and alexandrite, garnet, zircon, tourmaline and the blue-sheen moonstone from Meetiyagoda.
+            Through this platform, I aim to bridge the gap between our rich heritage and the needs of customers
+            worldwide, offering authentic, high-quality gemstones and bespoke jewellery. Thank you for joining me on
+            this journey to celebrate the timeless allure of gemstones.
           </p>
 
-          <h2>What I will not do</h2>
-          <ul>
-            <li>
-              Call a stone unheated when I do not know. If the history is missing, the listing says
-              <em>unspecified</em>, and it stays that way until a lab says otherwise.
-            </li>
-            <li>Photograph under lighting that improves a stone. Daylight, plain surface, no retouching, every time.</li>
-            <li>
-              Sell you something adjacent to what you asked for. If I do not have it, I will say so, and tell you when
-              I might.
-            </li>
-            <li>
-              Use the word padparadscha because a stone is pinkish-orange. That word costs a buyer real money and it
-              belongs to labs, not to sellers.
-            </li>
-          </ul>
+          <hr class="my-8 border-line" />
 
-          <h2>Why buy from someone you have never met</h2>
-          <p>
-            You should be cautious. Buying a gemstone from a stranger overseas on the strength of a website is exactly
-            the sort of thing that goes wrong, and it goes wrong to somebody every week.
-          </p>
-          <p>
-            What I can offer against that is specificity. My name and face are on this page. My town is on every stone
-            listing. Every stone states its treatment before you have to ask, and the ones I am not sure about say so.
-            Any stone can be sent to an independent lab — GIA, GRS, or the NGJA here in Sri Lanka — at your choice and
-            at cost, before it ships. And there is a {site.policy.returnDays}-day return on everything, stated in
-            writing on the <a href={withBase('/how-to-buy')}>how to buy</a> page.
-          </p>
-          <p>
-            The best thing you can do is start a conversation and ask hard questions. I answer my own phone.
+          <p class="text-ink">
+            Let us bring the beauty of {site.owner.town}’s treasures to you, wherever you are in the world!
           </p>
         </div>
 
@@ -127,7 +85,7 @@ const personLd = {
           />
         </div>
         <p class="mt-3 text-sm text-ink">{site.owner.name}</p>
-        <p class="text-sm text-muted">{site.owner.role}</p>
+        <p class="text-sm text-muted">{site.owner.town}</p>
 
         <dl class="mt-8 divide-y divide-line border-y border-line text-sm">
           <div class="flex gap-4 py-2.5">

@@ -1,4 +1,4 @@
-# Ceylon Gem Catalog
+# Ceylon King Sapphire
 
 A story-led showcase catalog of loose Ceylon gemstones. No cart, no checkout, no
 payments — every path ends in a WhatsApp conversation with the owner.
@@ -11,7 +11,8 @@ that document, it is written down in [Decisions](#decisions-and-deviations) belo
 ## Before anything else
 
 **The 42 stones in `src/data/stones.json` are sample data. The photographs are
-generated placeholders. The owner's name, face, phone number and domain are
+generated placeholders. The brand name, owner name and WhatsApp number are now
+real; the portrait, email address, Instagram handle and domain are still
 placeholders.** Every one of them has to be replaced before this site goes near a
 real buyer. Run `npm run check:launch` — it fails while any of that is still true
 and tells you what is left.
